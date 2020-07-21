@@ -2,6 +2,7 @@
 - [Overview](#overview)
 - [General Settings](#general-settings)
 - [Color Settings](#color-settings)
+- [Using A Config File](#using-a-config-file)
 
 &nbsp;
 
@@ -101,3 +102,47 @@ XPrint.set_color_code_for(
 )
 ```
 *The default values are also shown above.*
+
+&nbsp;
+
+## Using A Config File
+You can also change the functionality of xprint by using a config file
+so that you can customize as much as you want while keeping it out
+of your code.
+
+An xprint configuration file uses the YAML format, and you can load
+your settings by using the `XPrint.load` method.
+
+As an example, let's say we have a file **`xprint.yaml`** in the same
+folder as our code file:
+```yaml
+general:
+    color:  on
+    braces: off
+    indent: '  '
+    indexes: off
+
+colors:
+    struct: blue
+    module: red
+
+color codes:
+    # This code makes any yellow text also bold.
+    yellow: "\e[1;93m"
+```
+*Note: The names you use for settings, colors, and color codes are
+       the same as when you type them in Ruby.*
+
+We can then load our settings with just:
+```rb
+XPrint.load 'xprint.yaml'
+```
+
+Note that `Xprint.load` will load the file based on a file path relative
+to the file you call it in.
+
+ (*You can even use `.` to reference the
+current folder or `..` for the parent folder*).
+
+If you want to load your settings using the full path to the file, you
+can use `Xprint.load_file`.

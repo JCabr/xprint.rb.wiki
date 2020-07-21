@@ -16,6 +16,12 @@ Takes the data given in `x` and expands it for pretty printing.
 The `indent` sets the starting indentation, and `tab` sets the
 spacing to add for each extra indent.
 
+### **load(config)**
+Loads a YAML config file relative to the file this method is called in.
+
+### **load_file(config)**
+Loads a YAML config file from the file given to this method.
+
 ### **set(\*\*kwargs)**
 Takes in keyword arguments describing what features of XPrint you want to
 set.
