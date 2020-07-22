@@ -15,6 +15,8 @@ You can customize the following features of xprint:
   defined in, or just an abbreviated version.
 - Whether or not to show braces used for Arrays, Hashes, and Objects.
 - The formats to show Dates, Times, and DateTimes in.
+- The symbol to use between the key and value in a Hash.
+- Whether or not to show commas between items in an Array or Hash.
 - Whether or not to use color in the output.
 - What colors each kind of item in the output should use.
 - What terminal color codes each color should use.
@@ -37,6 +39,8 @@ XPrint.set(
     date_format:     '%F',
     time_format:     '%c',
     datetime_format: '%FT%T%:z',
+    hash_separator:  ' => ',
+    commas:          true,
     color:           false
 )
 ```
@@ -55,25 +59,31 @@ can use the `XPrint.set_color_for` method:
 
 ```rb
 XPrint.set_color_for(
-    attribute:   :blue,
-    bigdecimal:  :darkcyan,
-    classname:   :darkgreen,
-    classobject: :green,
-    date:        :red,
-    datetime:    :purple,
-    false:       :darkred,
-    float:       :cyan,
-    index:       :darkgrey,
-    integer:     :cyan,
-    module:      :green,
-    nil:         :darkpurple,
-    proc:        :darkyellow,
-    rational:    :darkcyan,
-    string:      :yellow,
-    struct:      :green,
-    symbol:      :darkblue,
-    time:        :darkblue,
-    true:        :darkgreen 
+    attribute:      :blue,
+    bigdecimal:     :darkcyan,
+    classname:      :darkgreen,
+    classobject:    :green,
+    comma:          :default,
+    curly_brace:    :default,
+    date:           :red,
+    datetime:       :purple,
+    equals:         :default,
+    false:          :darkred,
+    float:          :cyan,
+    hash_separator: :default,
+    index:          :darkgrey,
+    integer:        :cyan,
+    module:         :green,
+    nil:            :darkpurple,
+    parentheses:    :default,
+    proc:           :darkyellow,
+    rational:       :darkcyan,
+    string:         :yellow,
+    struct:         :green,
+    square_brace:   :default,
+    symbol:         :darkblue,
+    time:           :darkblue,
+    true:           :darkgreen
 )
 ```
 *The default values are also shown above.*
@@ -117,9 +127,10 @@ As an example, let's say we have a file **`xprint.yaml`** in the same
 folder as our code file:
 ```yaml
 general:
-    color:  on
-    braces: off
-    indent: '  '
+    color:   on
+    braces:  off
+    commas:  off
+    indent:  '  '
     indexes: off
 
 colors:
